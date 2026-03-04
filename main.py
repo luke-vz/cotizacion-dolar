@@ -67,6 +67,7 @@ def store_in_neon(data):
         return
         
     database_url = os.getenv("DATABASE_URL")
+    database_schema = os.getenv("DB_SCHEMA")
     if not database_url:
         print("Error: DATABASE_URL not found in .env file.")
         return
@@ -75,8 +76,8 @@ def store_in_neon(data):
         conn = psycopg2.connect(database_url)
         cur = conn.cursor()
         
-        insert_query = """
-        INSERT INTO cotizacion_dolar (fecha, compra, venta)
+        insert_query = f"""
+        INSERT INTO {database_schema}.cotizacion_dolar (fecha, compra, venta)
         VALUES (%s, %s, %s)
         ON CONFLICT (fecha) DO UPDATE
         SET compra = EXCLUDED.compra,
