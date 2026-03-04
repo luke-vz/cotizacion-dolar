@@ -6,6 +6,7 @@ load_dotenv()
 
 def setup_database():
     database_url = os.getenv("DATABASE_URL")
+    database_schema = os.getenv("DB_SCHEMA")
     if not database_url:
         print("Error: DATABASE_URL not found in .env file.")
         return
@@ -15,8 +16,8 @@ def setup_database():
         cur = conn.cursor()
         
         # Create table if it doesn't exist
-        create_table_query = """
-        CREATE TABLE IF NOT EXISTS cotizacion_dolar (
+        create_table_query = f"""
+        CREATE TABLE IF NOT EXISTS {database_schema}.cotizacion_dolar (
             id SERIAL PRIMARY KEY,
             fecha DATE NOT NULL,
             compra DECIMAL(10, 4) NOT NULL,
